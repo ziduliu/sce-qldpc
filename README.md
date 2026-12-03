@@ -73,9 +73,8 @@ Data:
   `records/exact_v5_20261017_w9cell0/`, `records/exact_v5_20261022_refinement/` the exact-distance
   certificates behind Table 1, the weight-9 table, the five codes of the best program of its cell 2 and
   the code marked R (per-weight slices, aggregates and controller logs; `exact_bb_20261006_61/c2_W24_operators.json`
-  holds the verified weight-24 logical operators of the [[585,121,24]] code). The In-loop, 600 s, 2 h and
-  dist-m4ri columns of the verification table are not backed by files in this repository.
-  `records/witness_cell0_20261103/` holds the lightest logical operators found (2026-11-03) for the two cell-0
+  holds the verified weight-24 logical operators of the [[585,121,24]] code). 
+  `records/witness_cell0_20261103/` holds the lightest logical operators found for the two cell-0
   codes of Table 1 whose distances are upper bounds, of weights 42 and 46
 - `records/pl_sweep_20261006_61/`, `records/pl_sweep_20261007_topup/`, `records/pl_sweep_20261009_c0dgx/`,
   `records/pl_sweep_20261009_bbibm/` the circuit-level sweeps (one JSON per code and physical error rate, with
@@ -85,26 +84,17 @@ Data:
 
 The CLER random-mutation repeat 4 of the paper is the folder `pl10_rnd500v5_rep6_out`. The refinement
 folders hold the start program (child 0, the program of the 258th child of the weight-9 run,
-`programs/cc_v7_gpt61sol500_w9_10c_out/f17d8c4377556b17.py`) and the children of each run: `r1` and `r3` end after
-11 children, where the API quota of the account was exhausted on 2026-10-22, and `r2` holds 19 children. Their configuration is
-`evolve/run_configs/oe_circmean_cc_v7_gpt61sol_w9c2fixed_seq20.yaml` (see `evolve/README.md`).
+`programs/cc_v7_gpt61sol500_w9_10c_out/f17d8c4377556b17.py`).
 
 Figures and tables:
 
-- Fig. 1: panel (a) is a drawing; panel (b) plots `kd^2/n` against `k/n` for the FOM codes of the ten rate
+- Fig. 1: panel (b) plots `kd^2/n` against `k/n` for the FOM codes of the ten rate
   cells (the gpt-6.1-sol rows of the Supplementary elite table) and the codes of the weight-9 table
   (`codes/index.json`)
 - Fig. 2: `pl_sweep_onecircuit_build.py` builds `figures/data/pl_sweep_20261030_onecircuit_fig.json` from the
-  records above. Every code is measured on its fixed schedule in both bases at every p: the counts of each basis
-  come from a measurement in `records/pl_sweep_20261030_onecircuit/` (row field `one_circuit`) or from the sweep
-  record of that point, whose run used the same schedule (row field `kept_basis`); the build checks this for every
-  row and adds the [[144,12,12]] reference rows (published depth-7 schedule). `pl_sweep_61_ab_v.py` draws the
-  figure (rows, markers and intervals through `pl_sweep_61_clean.py`)
+  records above. 
 - Fig. 3: `line_score_arms.py` from `figures/data/line_score_arms_iter.json` (the run score of every
-  run after each step), which `build_line_score_arms_iter.py` computes from the ledgers: the step of a child of a
-  language-model run is the engine iteration of its model call, read from the completion times of the controller
-  logs (`figures/data/iteration_completions.txt`); in the random-mutation and hill-climbing runs every step produces
-  one child
+  run after each step).
 - Table 1: `n`, `k`, `d` and `w` from `codes/index.json`; CNOTs is the number of nonzero entries of `H_X` and
   `H_Z`; Depth is the schedule depth of the `p = 0.002` rows of `figures/data/pl_sweep_20261030_onecircuit_fig.json`
 
