@@ -68,8 +68,7 @@ Data:
   codes on one fixed schedule per code (`sched/<code>.json`, the same circuit in both bases): `legs.tsv` lists
   each measurement (code, p, basis, shot cap, failure cap, shards) with its result in `out/`, `codes.json` the codes
 
- The refinement folders hold the start program (child 0, the program of the 258th child of the weight-9 run,
-`programs/cc_v7_gpt61sol500_w9_10c_out/f17d8c4377556b17.py`).
+
 
 Figures and tables:
 
