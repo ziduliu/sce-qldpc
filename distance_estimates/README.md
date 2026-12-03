@@ -50,6 +50,5 @@ sbatch --export=ALL,CODES=<codes.json>,OUT=<results.jsonl>,PART=1/2 deepverify_c
 
 ## Dependencies
 
-Python 3.12, numpy, torch 2.5.1 (CUDA 12.1 build) on an NVIDIA GPU (RTX 6000). The 2 s
-and 30 s budgets are wall-clock budgets, so a slower GPU gives slightly higher (more conservative)
-readings. Slurm modules `gcc/11`, `cuda/12.2`, `python-waterboa/2024.06`.
+Python 3.12, numpy, torch 2.5.1 (CUDA 12.1 build) on an NVIDIA GPU (RTX 6000).
+Slurm modules `gcc/11`, `cuda/12.2`, `python-waterboa/2024.06`.

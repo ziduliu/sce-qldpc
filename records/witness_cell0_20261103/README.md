@@ -11,9 +11,8 @@ bounds, on the matrices in `codes/fom/`:
 Each file holds ten X and ten Z operators of the lightest weight found (`wx`, `wz`: supports as 0-based qubit
 indices, the column order of the MatrixMarket files), `d`, `dx`, `dz`, the run time in seconds and the estimator's
 summary (`info`: `multiplicity`, the number of distinct operators of the minimum weight it collected, and its
-search statistics `hits` and `spectrum`). The operators come from one 600 s run per code of a later version of
-the GPU estimator (`gpu-directed-bp-osd-v5`, with a larger OSD step than `distance_estimates/estimator_gpu_v2.py`;
-not part of this repository). Their weights equal the bounds of Table 1; no lighter operator was found.
+search statistics `hits` and `spectrum`). The operators come from one 600 s GPU search per code.
+Their weights equal the bounds of Table 1; no lighter operator was found.
 
 `python codes/verify.py <HX.mtx> <HZ.mtx> <file.json>` checks every operator against the matrices: an X operator
 must satisfy `H_Z x = 0` and lie outside the row space of `H_X`, so that its weight is an upper bound on the X

@@ -106,10 +106,10 @@ A distance is reported as exact only when a FOUND operator of weight `upper` is 
 `upper - 1` is certified NONE for both types.
 
 The records in `../records/recert_v5_20261014/`, `../records/exact_v5_20261017_w9cell0/` and
-`../records/exact_v5_20261022_refinement/` were produced by this version (manifest, slice records and
-verdict per level). The records in `../records/exact_bb_20261006_61/` and `../records/w9cert_20261013/`
-were produced by an earlier version of the same search (per-level slice files and an aggregate,
-`<label>_<type>_W<w>_agg.json` / `.txt`, with the climb log `<label>_<type>_climb.log`); `wit_<label>`
+`../records/exact_v5_20261022_refinement/` hold a manifest, slice records and a
+verdict per level. The records in `../records/exact_bb_20261006_61/` and `../records/w9cert_20261013/`
+hold per-level slice files and an aggregate,
+`<label>_<type>_W<w>_agg.json` / `.txt`, with the climb log `<label>_<type>_climb.log`; `wit_<label>`
 records are the searches that found the operator of weight `upper`.
 
 ## Dependencies

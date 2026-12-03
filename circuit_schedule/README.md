@@ -6,8 +6,7 @@ circuit with its detector error model.
 
 - Each q x q block between a check block and a data block of a regular lift has constant row and column
   weight a and is split into a perfect matchings (`perfect_matchings`), a minimum edge colouring of the
-  block. The matchings are taken from the matrix and are not in general the permutation matrices of the
-  group elements of the protograph cell. All q CNOTs of such a layer unit share one time step.
+  block. All q CNOTs of such a layer unit share one time step.
 - `solve_schedule` assigns a time step to every unit with OR-Tools CP-SAT: two units sharing a check block
   or a data block get different steps, and every X-check / Z-check pair satisfies the X-Z commutation
   (even inversion parity) condition of Zhang et al. (arXiv:2603.21499), merged into one condition per way

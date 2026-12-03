@@ -5,10 +5,8 @@ two objectives (FOM = mean k d^2/n of the five measured codes of a child, with t
 CLER = circuit-level logical error rate score of the five measured codes), the launchers and job scripts of
 the paper runs, their configurations and seed programs, and the random-mutation control.
 
-The code ran on the cluster from the original server paths listed below (hard-coded in the scripts; this
-folder does not change them, except that the name of the deployment directory of the random-mutation
-and hill-climbing controls is shortened to `/u/zdliu/deploy/`). To run it elsewhere, place each file at its
-server path or edit the paths.
+The code ran on the cluster from the server paths listed below (hard-coded in the scripts). To run it
+elsewhere, place each file at its server path or edit the paths.
 
 ## How one run works
 
@@ -18,8 +16,7 @@ server path or edit the paths.
 2. Each iteration the engine draws a parent and a card level, builds the prompt (`openevolve/prompt/`), asks
    the model for a diff of the EVOLVE block and hands the child to `oe_evaluator_circmean_v3.py` (FOM) or
    `oe_evaluator_circmean_pl.py` (CLER). The adapter runs the child's `get_candidates()` (60 slots: `CM_NSLOTS=60` in every run, from `NSLOTS=60` of the
-   submit lines; the system prompt of the configurations speaks of twenty designs and the seed docstrings of 20 slots,
-   the fallback of the scaffold when `CM_NSLOTS` is unset) and writes one request to the spool
+   submit lines) and writes one request to the spool
    directory; the size window and the check-weight cap are enforced by the program scaffold of every
    seed and again by the worker evaluator (`eval_circmean_v3.py`).
 3. GPU worker jobs (`circmean_worker.sbatch` / `worker_pl.sbatch`) run `circmean_worker.py`, which takes
@@ -114,11 +111,9 @@ EVAL=/u/zdliu/lp/circmean/eval_circmean_v3.py,DIST=cc circmean_worker.sbatch
 - Budgets: 2 s screen of every distinct candidate (`CM_D2S_BUDGET=2`), 30 s measurement of the top 5
   (`CM_D2S_DEEP=30`, `CM_TOPK=5`), controller wait 7200 s (`OE_EVAL_TIMEOUT` in the adapter, `evaluator.timeout`
   in the config).
-- A run that stopped was resumed with the same submit line plus `CKPT=<checkpoint dir>` and
-  `ARCHIVE=<the run's archive>` (ITERS is then the number of further iterations).
 - The gpt-6-luna and gpt-6-sol runs were started with `launch_w_line.sh` (same exports as above), e.g.
   `MODEL=gpt6luna CFG=<config> SEEDDIR=seeds_rates_w14_plus_v5_nocyc_v3 EFFORT=xhigh launch_w_line.sh 12 500 prod 8`.
-  The check-weight-9 run (`WMAX=9`) was continued with its resume mode (`CKPT=... RESUME_OUT=...`),
+  The check-weight-9 run (`WMAX=9`) used
   `CFG=oe_circmean_cc_v7_gpt61sol_high_w9_p16_nocyc_v3_10cells.yaml`, seeds `seeds_rates_w14_plus_v5_nocyc_v3_w9`,
   `EFFORT=high`.
 
@@ -175,7 +170,7 @@ random-mutation control (`RND_WCAPS`: `12` for FOM, `9,10,11,12` for CLER).
 
 | file | what it does | server path |
 |---|---|---|
-| `local_v5/rnd_mutator.py` | `rnd_mutator.py` plus the local level-1 move (`LOCAL_WRAPPER`, `make_response_local`); the run's file has sha1 `08f87436ac3a6b94` (recorded by every local run); the deposited copy differs from it in comments only | `/u/zdliu/deploy/rnd_local_v5_20261018/rnd_mutator.py` |
+| `local_v5/rnd_mutator.py` | `rnd_mutator.py` plus the local level-1 move (`LOCAL_WRAPPER`, `make_response_local`) | `/u/zdliu/deploy/rnd_local_v5_20261018/rnd_mutator.py` |
 | `local_v5/rnd_llm_server.py` | the endpoint with `parent_best` (reads the parent's evaluation table from the prompt) | `/u/zdliu/deploy/rnd_local_v5_20261018/rnd_llm_server.py` |
 | `local_v5/oe_circmean_rnd_v5local.sbatch`, `local_v5/oe_circmean_pl_rnd_v5local.sbatch` | FOM and CLER controller jobs (start the endpoint with `RND_LOCAL=1`, run the protocol check); workers are `deploy/circmean_worker_v5.sbatch` and `deploy/worker_pl_v5.sbatch` | `/u/zdliu/deploy/rnd_local_v5_20261018/` |
 | `local_v5/launch_rnd_v5local.sh` | `launch_rnd_v5local.sh fom|cler <REP> [NWORK] [ITERS]`, engine seeds 42..46, 520 iterations | `/u/zdliu/deploy/rnd_local_v5_20261018/launch_rnd_v5local.sh` |
@@ -193,8 +188,7 @@ file is the weight-9 configuration. The controller is `oe_circmean.sbatch` with 
 run (`WMAX=9`, `NSLOTS=60`, ten rate cells) plus `LAYOUT_LOCK_CELL=2` (the target cell is fixed to the
 rate-0.2 cell) and `LAYOUT_CELL_FOCUS_LEVELS=1` (every step receives the level-1 instruction); the code
 archive of each run starts empty. The three runs differ only in the model's sampling. The start program is
-`programs/cc_v7_gpt61sol500_w9_10c_out/f17d8c4377556b17.py` (child 0 of every refinement folder); runs `r1` and `r3`
-end after 11 children, where the API quota of the account was exhausted on 2026-10-22, and run `r2` holds 19 children.
+`programs/cc_v7_gpt61sol500_w9_10c_out/f17d8c4377556b17.py` (child 0 of every refinement folder).
 
 ## Changes to the OpenEvolve package
 
