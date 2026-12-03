@@ -28,15 +28,13 @@ commands of the runs):
   [[144,12,12]] reference code of Fig. 2
 - `decoder/` circuit-level sampling and decoding (relay-BP stages on the GPU, BP+LSD; runtime modules in
   `cpu_accel_20260911/` and `plstage2_20260912/`), the CLER score, and the p-sweep drivers (`psweep/`)
-- `prompts/` one complete request of the gpt-6.1-sol run (`example_prompt.json`), its user message and
-  an abridged version
+- `prompts/` one complete request of the gpt-6.1-sol run (`example_prompt.json`) and its user message.
 
 Data:
 
 - `ledgers/<run>/eval_ledger.jsonl` the evaluation ledger of every run of `programs/` (35 ledgers): one JSON line per
   program, written by the evaluator adapter when the result returns (`evolve/oe_evaluator_circmean_v3.py`,
-  `_ledger_write`), in the order of evaluation, the eight seed programs first (the refinement ledgers start with their
-  start program). Fields: `ts` (completion time, Unix seconds), `code_sha1` (first 16 hex digits of the SHA-1 of
+  `_ledger_write`), in the order of evaluation. Fields: `ts` (completion time, Unix seconds), `code_sha1` (first 16 hex digits of the SHA-1 of
   the program text, the `<hash>.py` names of `programs/`), `family`, `gtype`, `q`, `gkey`, `glabel` (the group, its
   fingerprint and its label), `a_shape`, `b_shape`, `n`, `fitness` (the program score), `rate`, `rate_bin` (rate
   cell), `n_distinct` (distinct codes built from the 60 slots), `n_archive_dup` (codes already in the run's code
@@ -46,24 +44,12 @@ Data:
   (the protograph entries of the best measured code). The CLER ledgers add `pl` (per measured code: slot, score,
   worse basis, score ceiling, schedule depth, CNOT count and, per basis, shots, logical failures, the stop condition, the
   counts resolved by each decoder stage and the failed shots, the numerator of the score), `pl_error`
-  and `n_pl_failed`. The run-cell tables of the Supplementary Information and the curves of Fig. 3 are computed
-  from these files (see below); the CLER random-mutation repeat 4 of the paper is the run `pl10_rnd500v5_rep6_out`
-- `programs/<run>/` the stored child programs of the 34 runs of the paper and of one further run
+  and `n_pl_failed`.  the CLER random-mutation repeat 4 of the paper is the run `pl10_rnd500v5_rep6_out`
+- `programs/<run>/` the stored child programs of the runs of the paper and of one further run
   (`cc_v7_gpt61sol_n1k_w12_10c_out`, below 1500 qubits): the text as written by the model, by the random
   mutator or by the hill-climbing move, plus the
-  fixed scaffold. Three namings, by the way the programs were exported: `it<iteration>_<id>.py` (programs
-  taken from the engine checkpoints; the checkpoints keep a second copy of some programs under iteration 0,
-  so these appear twice, as `it0000_<id>.py` and `it<iteration>_<id>.py`); `it<iteration>_<id>.py` with
-  `manifest.json` (id and iteration of every file; a program copied between islands is listed once per
-  copy) for the gpt-6-luna and gpt-6-sol runs; `<hash>.py` (the first 16 hex digits of the SHA-1 of the
-  program text) for the weight-9 run, the hill-climbing FOM runs, the refinement runs and the run below
-  1500 qubits. The stored texts cover every child of the hill-climbing FOM runs, the refinement runs and the run below
-  1500 qubits. Every folder has `index.jsonl`, one line per stored program: `file`, `child` (position of
-  its evaluation in the run, 0-based: the seed programs first, then the children in the order they were
-  evaluated; null when the text matches no evaluation record), `score` (its program score), `rate_bin`
-  (rate cell 0-9), `n`, `family`, and, where the export kept them, `id`, `parent_id`, `iteration_found`,
-  `generation`, `island` and `changes` (the engine's summary of the edit). 
-- `codes/` the parity-check matrices (MatrixMarket text) of every code of Table 1, every gpt-6.1-sol code
+  fixed scaffold. 
+- `codes/` the parity-check matrices of every code of Table 1, every gpt-6.1-sol code
   of the Supplementary elite tables, the eleven codes of the weight-9 table and the best code of the best
   program of its cell 2, with `index.json`
   (run, cell, `[[n,k,d]]`, check weight, group, protograph shapes, archive hash), and `codes/reference/`,
@@ -82,8 +68,7 @@ Data:
   codes on one fixed schedule per code (`sched/<code>.json`, the same circuit in both bases): `legs.tsv` lists
   each measurement (code, p, basis, shot cap, failure cap, shards) with its result in `out/`, `codes.json` the codes
 
-The CLER random-mutation repeat 4 of the paper is the folder `pl10_rnd500v5_rep6_out`. The refinement
-folders hold the start program (child 0, the program of the 258th child of the weight-9 run,
+ The refinement folders hold the start program (child 0, the program of the 258th child of the weight-9 run,
 `programs/cc_v7_gpt61sol500_w9_10c_out/f17d8c4377556b17.py`).
 
 Figures and tables:
