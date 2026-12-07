@@ -22,11 +22,11 @@ distance evidence).
 | [[[510,40,≤42]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-510-40-fd925ff2.json) | 10 | 138.4 | search upper bound (logical operators of weight 42) | generalized bicycle, C_255, protograph shapes (1,1) × (1,1) | the paper (Table 1) |
 | [[[1440,363,≤23]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-1440-363-568dc4af.json) | 12 | 133.3 | search upper bound (logical operators of weight 23) | lifted product, SL(2,5), protograph shapes (1,2) × (2,5) | 1000 ≤ n < 1500 (run `cc_v7_gpt61sol_n1k_w12_10c_out` of `programs/`) |
 | [[[585,121,25]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-585-121-46d6e243.json) | 12 | 129.3 | exact | lifted product, C_13 ⋊ C_9, protograph shapes (1,2) × (1,2) | settings of the paper, a 20-step run on the rate-0.2 cell |
-| [[[975,203,24]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-975-203-c9c9547d.json) | 9 | 119.9 | exact | lifted product, C_13 ⋊ C_15, protograph shapes (1,2) × (1,2) | check weight 9, rate 0.2, n ≤ 1000; the model runs code through tools within each step |
+| [[[975,203,24]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-975-203-c9c9547d.json) | 9 | 119.9 | exact | lifted product, C_13 ⋊ C_15, protograph shapes (1,2) × (1,2) | check weight 9, rate 0.2, n ≤ 1000 |
 | [[[585,121,24]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-585-121-dc333332.json) | 12 | 119.1 | exact | lifted product, C_13 ⋊ C_9, protograph shapes (1,2) × (1,2) | the paper (Table 1) |
 | [[[578,32,≤46]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-578-32-6612ba96.json) | 10 | 117.2 | search upper bound (logical operators of weight 46) | bivariate bicycle, C_17 × C_17, protograph shapes (1,1) × (1,1) | the paper (Table 1) |
 | [[[585,117,20]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-585-117-c841b78f.json) | 9 | 80.0 | exact | lifted product, C_13 ⋊ C_9, protograph shapes (1,2) × (1,2) | the paper (weight-9 program after further optimization) |
-| [[[500,100,18]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-500-100-6b0120af.json) | 9 | 64.8 | exact | lifted product, C_5 ⋊ C_20, protograph shapes (1,2) × (1,2) | check weight 9, rate 0.2, n ≤ 500; the model runs code through tools within each step |
+| [[[500,100,18]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-500-100-6b0120af.json) | 9 | 64.8 | exact | lifted product, C_5 ⋊ C_20, protograph shapes (1,2) × (1,2) | check weight 9, rate 0.2, n ≤ 500 |
 
 Pair-partition construction: Okada and Kasai, arXiv:2607.14091; Lee et al., arXiv:2609.30069.
 
