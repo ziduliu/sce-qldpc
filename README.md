@@ -7,7 +7,7 @@ The codes of this paper and the codes found with the method since are listed wit
 [qldpc-verified-board](https://github.com/ziduliu/qldpc-verified-board) and on its site
 <https://ziduliu.github.io/qldpc-verified-board/docs/> .
 
-## Codes outside the settings of the paper
+## Codes beyond the settings of the paper
 
 The runs of the paper build lifted-product codes with 100 ≤ n < 600 and check weight at most 12 or 9. The same
 evolution loop with gpt-6.1-sol, given other construction rules or other limits, found the codes below. They are a
