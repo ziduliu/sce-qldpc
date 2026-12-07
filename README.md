@@ -7,6 +7,23 @@ The codes of this paper and the codes found with the method since are listed wit
 [qldpc-verified-board](https://github.com/ziduliu/qldpc-verified-board) and on its site
 <https://ziduliu.github.io/qldpc-verified-board/docs/> .
 
+## Codes outside the settings of the paper
+
+The runs of the paper build lifted-product codes with 100 ≤ n < 600 and check weight at most 12 or 9. The same
+evolution loop with gpt-6.1-sol, given other construction rules or other limits, found the codes below. They are a
+selection from qldpc-verified-board; each code links to its entry there (parity-check matrices, logical operators,
+distance evidence).
+
+| code | check weight | k d²/n | distance | construction | setting |
+|---|---|---|---|---|---|
+| [[[680,144,≤34]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/pp-680-144-48ce3d43.json) | 10 | 244.8 | search upper bound (logical operators of weight 34) | pair-partition, cyclic group C_68 | pair-partition construction rules, n = 680 |
+| [[[636,218,22]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/pp-636-218-e247724a.json) | 12 | 165.9 | exact | pair-partition, cyclic group C_53 | pair-partition construction rules, n = 636 |
+| [[[992,252,24]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/pp-992-252-0e23013f.json) | 8 | 146.3 | exact | pair-partition, D_4 × C_31 acting by affine maps | pair-partition construction rules, check weight 8, n = 992 |
+| [[[1440,363,≤23]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-1440-363-568dc4af.json) | 12 | 133.3 | search upper bound (logical operators of weight 23) | lifted product, SL(2,5), protograph shapes (1,2) × (2,5) | 1000 ≤ n < 1500 (run `cc_v7_gpt61sol_n1k_w12_10c_out` of `programs/`) |
+| [[[975,203,24]]](https://github.com/ziduliu/qldpc-verified-board/blob/main/codes/lp-975-203-c9c9547d.json) | 9 | 119.9 | exact | lifted product, C_13 ⋊ C_15, protograph shapes (1,2) × (1,2) | check weight 9, rate 0.2, n ≤ 1000; the model runs code through tools within each step |
+
+Pair-partition construction: Okada and Kasai, arXiv:2607.14091; Lee et al., arXiv:2609.30069.
+
 ## Layout
 
 Code (each folder has a README that maps every file to the server path it ran from and gives the
